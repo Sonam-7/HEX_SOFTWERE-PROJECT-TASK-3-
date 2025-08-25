@@ -1,0 +1,321 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+html, body {
+  height: 100%;
+  width: 100%;
+  /* background: #000; */
+  color: #fff;
+  overflow-x: hidden; 
+}
+/* ---------------- NAVIGATION ---------------- */
+#nav {
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  padding: 0 50px;
+  position: fixed;
+  top: 0;
+  z-index: 99;
+  background: #ff9900;
+  /* border-color: #000; */
+}
+#nav img {
+  height: 70px;
+  width: 70px;
+  border-radius:50%;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5); 
+  animation: pulse 3s infinite;
+}
+.menu {
+  display: flex;
+  align-items: center;
+}
+#nav h4 {
+  cursor: pointer;
+  font-weight: 500;
+  justify-content: space-between; 
+  margin-left: 30px;
+  /* transition: 0.3s; */
+  display: inline-block; 
+  text-decoration: underline;
+  color: #000;
+}
+#nav h4:hover {
+  color: #fff;
+}
+/* ---------------- HERO VIDEO ---------------- */
+video {
+  position: fixed;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+/* Cursor */
+#cursor {
+  height: 20px;
+  width: 20px;
+  
+  background: #ff9800;
+  border-radius: 50%;
+  position: fixed;
+  z-index: 100;
+}
+#cursor-blur {
+  height: 50px;
+  width: 50px;
+  background: rgba(255, 152, 0, 0.3);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9;
+  filter: blur(40px);
+  transform: translate(-50%, -50%);
+}
+/* ---------------- MAIN WRAPPER ---------------- */
+#main {
+  position: relative;
+  background-color: rgba(0,0,0,0.5);
+  padding-top: 100px; /* nav overlap avoid */
+}
+/* ---------------- PAGE 1 ---------------- */
+#page1 {
+  height: 100vh;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  padding: 0 40px;
+}
+#page1 h1 {
+  overflow: hidden;
+  border-right: .15em solid #ff9800;
+  white-space: nowrap;
+  animation: typing 3.5s steps(30, end), blink .75s step-end infinite;
+  font-size:40px ;
+  text-decoration: underline;
+}
+#page1 h2 {
+  font-size: 30px;
+  font-weight: 400;
+  color: #ff9800;
+}
+#page1 p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+#arrow {
+  height: 60px;
+  width: 60px;
+  border: 2px solid orange;
+  border-radius: 50%;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#arrow i {
+  font-size: 25px;
+   transition: transform 0.3s ease;
+}
+#arrow:hover {
+  transform: rotate(360deg) scale(1.1);
+  box-shadow: 0 0 15px #fff;
+}
+#about-us img:hover, 
+#green-div img:hover {
+  transform: scale(1.1) rotate(5deg);
+  transition: 0.4s;
+}
+/* ---------------- PAGE 2 ---------------- */
+#page2 {
+  min-height: 100vh;
+  width: 100%;
+  padding-top:20px;
+}
+#scroller {
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 20px 0;
+}
+#scroller-in {
+  display: inline-block;
+  animation: scroll 15s linear infinite;
+}
+#scroller-in h4 {
+  display: inline-block;
+  margin: 0 50px;
+  font-size: 25px;
+  color: #ff9800;
+  cursor: pointer;
+}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+  } 
+/* About Us */
+#about-us {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 60px 0;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+#about-us img {
+  height: 250px;
+  width: 250px;
+  border-radius:50%;
+  object-fit: cover;
+  /* border-radius: 20px; */
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+#about-us-in {
+  max-width: 600px;
+  text-align: center;
+  font-size:20px ;
+}
+/* ---------------- CARDS ---------------- */
+#cards-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 60px 0;
+}
+.card {
+  height: 300px;
+  width: 280px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 60px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+ transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+.card:hover { transform: scale(1.05); }
+.card .overlay {
+  position: absolute;
+  bottom: -100%;
+  background: rgba(0,0,0,0.8);
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  transition: bottom 0.4s;
+  color: #fff;
+}
+.card:hover .overlay { bottom: 0; }
+
+/* Card background images */ 
+ #card1 { background-image: url("img10.jpg"); }
+#card2 { background-image: url("img11.jpg"); }
+#card3 { background-image: url("img12.jpg"); }
+
+/* ---------------- GREEN DIV ---------------- */
+#green-div {
+   margin: 20px 0; 
+  display: flex;
+  justify-content: space-around; 
+  align-items: center;
+  flex-wrap: wrap; 
+  gap: 20px;
+  background: #ffa600;
+   padding: 20px;
+  border-radius: 60%;
+  text-align: center;
+}
+#green-div img {
+  height: 200px;
+  border-radius:40%;
+   align-items: center;
+}
+ #green-div h4 {
+  color: #000;
+  font-size: 20px;
+  flex: 1 1 100%;
+}  
+/* ---------------- PAGE 3 ---------------- */
+#page3 {
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  text-align: center;
+  position: relative;
+}
+#page3 p {
+  font-size: 22px;
+  max-width: 800px;
+  line-height: 1.5;
+}
+#page3 img {
+  position: absolute;
+  height: 40px;
+}
+#colon1 { top: 20px; left: 20px; }
+#colon2 { bottom: 20px; right: 20px; }
+
+/* ---------------- PAGE 4 ---------------- */
+#page4 {
+  min-height: 100vh;
+  padding: 80px 20px;
+  text-align: center;
+}
+#page4 h1 {
+  font-size: 50px;
+  margin-bottom: 50px;
+}
+.elem {
+  margin: 20px auto;
+  max-width: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+.elem:hover { transform: scale(1.05); }
+
+.elem h2 {
+  background: #ff9800;
+  padding: 15px;
+  color: #000;
+}
+.elem img {
+  width: 100%;
+  display: block;
+}
+/* ---------------- FOOTER ---------------- */
+#footer {
+  background: #000;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #fff;
+}
+#footer h3, #footer h4 {
+  font-weight: 400;
+  margin: 10px 0;
+  color: #fff;
+}
+ #footer img:hover {
+  transform: rotate(360deg);
+  transition: transform 0.6s ease;
+}
+
